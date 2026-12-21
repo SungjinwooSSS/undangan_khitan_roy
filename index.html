@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasyakuran Khitan — Raka Royhan Firdaus (Roy)</title>
+  <meta name="description" content="Undangan Digital Tasyakuran Khitan Raka Royhan Firdaus (Roy), putra Bapak Jay Rahmadi & Ibu Nanda. Jumat, 1 Januari 2027." />
+
+  <!-- Google Fonts: Serif elegan untuk judul & Sans-serif bersih untuk isi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Musik Latar Gamelan (letakkan file di assets/musik.mp3) -->
+  <audio id="bg-music" loop preload="none">
+    <source src="assets/musik.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Kontainer Utama Mobile-First (360-430px, terpusat di desktop) -->
+  <div class="app-shell">
+
+    <!-- ==================== 1. SAMPUL (COVER OVERLAY) ==================== -->
+    <section id="cover" class="cover" aria-label="Sampul Undangan">
+      <!-- Pintu Gunungan Kiri & Kanan untuk animasi membuka -->
+      <div class="gunungan-gate gunungan-gate--left" aria-hidden="true"></div>
+      <div class="gunungan-gate gunungan-gate--right" aria-hidden="true"></div>
+
+      <div class="cover__content">
+        <!-- Ornamen Gunungan Wayang SVG -->
+        <div class="gunungan-emblem" aria-hidden="true">
+          <svg viewBox="0 0 180 240" class="gunungan-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F2DC9B" />
+                <stop offset="50%" stop-color="#C9A24D" />
+                <stop offset="100%" stop-color="#8E6B23" />
+              </linearGradient>
+            </defs>
+            <!-- Siluet luar gunungan -->
+            <path d="M90 8 C118 48, 152 108, 162 178 L142 206 L154 228 L26 228 L38 206 L18 178 C28 108, 62 48, 90 8 Z"
+                  fill="rgba(74, 44, 29, 0.85)" stroke="url(#goldGrad)" stroke-width="3" />
+            <!-- Bingkai dalam -->
+            <path d="M90 22 C113 58, 141 112, 149 174 L132 198 L140 218 L40 218 L48 198 L31 174 C39 112, 67 58, 90 22 Z"
+                  fill="none" stroke="url(#goldGrad)" stroke-width="1.3" stroke-dasharray="4 3" />
+            <!-- Pohon hayat / batang tengah -->
+            <line x1="90" y1="36" x2="90" y2="212" stroke="url(#goldGrad)" stroke-width="2.5" />
+            <!-- Cabang simetris -->
+            <path d="M90 78 Q68 68 56 84 M90 78 Q112 68 124 84" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M90 112 Q60 98 44 120 M90 112 Q120 98 136 120" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M90 148 Q56 136 38 160 M90 148 Q124 136 142 160" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Gerbang kecil di dasar gunungan -->
+            <path d="M72 218 L72 184 Q90 170 108 184 L108 218" fill="rgba(30, 58, 43, 0.8)" stroke="url(#goldGrad)" stroke-width="1.8" />
+            <circle cx="90" cy="54" r="5" fill="url(#goldGrad)" />
+            <circle cx="56" cy="84" r="3" fill="url(#goldGrad)" />
+            <circle cx="124" cy="84" r="3" fill="url(#goldGrad)" />
+            <circle cx="44" cy="120" r="3" fill="url(#goldGrad)" />
+            <circle cx="136" cy="120" r="3" fill="url(#goldGrad)" />
+          </svg>
+        </div>
+
+        <p class="cover__subtitle">Undangan Tasyakuran Khitan</p>
+        <h1 class="cover__title">Raka Royhan Firdaus</h1>
+        <p class="cover__nickname">( Roy )</p>
+
+        <div class="cover__guest-box">
+          <span id="guest-label" class="cover__guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</span>
+          <strong id="guest-name" class="cover__guest-name" hidden></strong>
+        </div>
+
+        <button id="open-btn" type="button" class="btn btn--gold cover__btn">
+          <span class="btn__icon" aria-hidden="true">&#10022;</span>
+          Buka Undangan
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== KONTEN UTAMA UNDANGAN ==================== -->
+    <main id="main-content" class="main-content is-locked" aria-hidden="true">
+
+      <!-- Ornamen Siluet Joglo di Puncak Halaman -->
+      <header class="hero-joglo reveal">
+        <div class="joglo-silhouette" aria-hidden="true">
+          <svg viewBox="0 0 360 95" xmlns="http://www.w3.org/2000/svg">
+            <path d="M180 6 L220 34 L290 54 L345 72 L328 72 L328 88 L32 88 L32 72 L15 72 L70 54 L140 34 Z"
+                  fill="#4A2C1D" stroke="#C9A24D" stroke-width="1.5" />
+            <path d="M180 12 L212 36 L148 36 Z" fill="#C9A24D" opacity="0.25" />
+            <!-- Tiang soko guru -->
+            <rect x="86" y="68" width="6" height="20" fill="#C9A24D" />
+            <rect x="134" y="68" width="6" height="20" fill="#C9A24D" />
+            <rect x="220" y="68" width="6" height="20" fill="#C9A24D" />
+            <rect x="268" y="68" width="6" height="20" fill="#C9A24D" />
+            <line x1="12" y1="89" x2="348" y2="89" stroke="#C9A24D" stroke-width="2" />
+          </svg>
+        </div>
+        <p class="hero-joglo__eyebrow">Walimatul Khitan</p>
+        <h2 class="hero-joglo__name">Raka Royhan Firdaus</h2>
+        <p class="hero-joglo__date">Jumat, 1 Januari 2027</p>
+      </header>
+
+      <!-- ==================== 2. SALAM PEMBUKA & JAWA KRAMA ==================== -->
+      <section class="section reveal" id="salam">
+        <div class="card card--cream">
+          <div class="ornament-divider" aria-hidden="true"><span>&#10022;</span></div>
+          <p class="arabic-salam">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+          <p class="jawa-krama">
+            “Kanthi nyuwun rahmat saha ridhoipun Gusti Allah SWT, kula sakulawarga ngaturaken rawuh panjenengan ing adicara Tasyakuran Khitan putra kula.”
+          </p>
+          <p class="translation">
+            Dengan memohon rahmat dan ridho Allah SWT, kami sekeluarga mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara Tasyakuran Khitan putra kami.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== 3. PROFIL ANAK & ORANG TUA ==================== -->
+      <section class="section reveal" id="profil">
+        <div class="card card--sogan">
+          <h3 class="section__title section__title--gold">Putra Kami</h3>
+
+          <div class="profile-frame">
+            <img src="assets/roy1.jpeg" alt="Foto Raka Royhan Firdaus (Roy)" class="profile-frame__img" />
+          </div>
+
+          <h4 class="profile__name">Raka Royhan Firdaus</h4>
+          <p class="profile__call">Panggilan akrab: <strong>Roy</strong></p>
+
+          <div class="profile__parents">
+            <p class="profile__parents-label">Putra tercinta dari:</p>
+            <p class="profile__parents-names">Bapak Jay Rahmadi &amp; Ibu Nanda</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. DETAIL ACARA & HITUNG MUNDUR ==================== -->
+      <section class="section reveal" id="acara">
+        <div class="card card--cream">
+          <h3 class="section__title">Waktu &amp; Tempat</h3>
+          <p class="section__desc">InsyaAllah acara Tasyakuran Khitan akan dilaksanakan pada:</p>
+
+          <div class="event-details">
+            <div class="event-item">
+              <span class="event-item__icon" aria-hidden="true">&#128197;</span>
+              <div>
+                <span class="event-item__label">Hari / Tanggal</span>
+                <strong class="event-item__value">Jumat, 1 Januari 2027</strong>
+              </div>
+            </div>
+            <div class="event-item">
+              <span class="event-item__icon" aria-hidden="true">&#128337;</span>
+              <div>
+                <span class="event-item__label">Waktu</span>
+                <strong class="event-item__value">13.00 WIB – Selesai</strong>
+              </div>
+            </div>
+            <div class="event-item">
+              <span class="event-item__icon" aria-hidden="true">&#128205;</span>
+              <div>
+                <span class="event-item__label">Tempat</span>
+                <strong class="event-item__value">Jl. Basuki Rachmad gang SMA 3 no 119</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hitung Mundur -->
+          <div class="countdown" aria-label="Hitung mundur menuju acara">
+            <div class="countdown__box">
+              <span id="cd-days" class="countdown__num">00</span>
+              <span class="countdown__label">Hari</span>
+            </div>
+            <div class="countdown__box">
+              <span id="cd-hours" class="countdown__num">00</span>
+              <span class="countdown__label">Jam</span>
+            </div>
+            <div class="countdown__box">
+              <span id="cd-minutes" class="countdown__num">00</span>
+              <span class="countdown__label">Menit</span>
+            </div>
+            <div class="countdown__box">
+              <span id="cd-seconds" class="countdown__num">00</span>
+              <span class="countdown__label">Detik</span>
+            </div>
+          </div>
+          <p id="cd-status" class="countdown__status" hidden></p>
+
+          <!-- Simpan ke Google Calendar -->
+          <a id="calendar-btn"
+             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Tasyakuran+Khitan+Raka+Royhan+Firdaus+(Roy)&dates=20270101T060000Z/20270101T100000Z&details=Undangan+Tasyakuran+Khitan+Raka+Royhan+Firdaus+(Roy),+putra+Bapak+Jay+Rahmadi+%26+Ibu+Nanda.&location=Jl.+Basuki+Rachmad+gang+SMA+3+no+119"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn btn--green btn--full">
+            Simpan ke Google Calendar
+          </a>
+        </div>
+      </section>
+
+      <!-- ==================== 5. PETA LOKASI ==================== -->
+      <section class="section reveal" id="peta">
+        <div class="card card--cream">
+          <h3 class="section__title">Peta Lokasi</h3>
+          <p class="section__desc">Jl. Basuki Rachmad gang SMA 3 no 119</p>
+
+          <div class="map-wrapper">
+            <iframe
+              title="Peta Lokasi Tasyakuran Khitan"
+              src="https://maps.google.com/maps?q=-8.2014771,113.6982651&z=16&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <a href="https://www.google.com/maps/place/8%C2%B012'05.3%22S+113%C2%B041'53.8%22E/@-8.2014771,113.6956902,654m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d-8.2014771!4d113.6982651?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn btn--gold btn--full">
+            Buka di Google Maps
+          </a>
+        </div>
+      </section>
+
+      <!-- ==================== 6. GALERI FOTO ==================== -->
+      <section class="section reveal" id="galeri">
+        <div class="card card--sogan">
+          <h3 class="section__title section__title--gold">Galeri Foto</h3>
+          <p class="section__desc section__desc--light">Momen kebahagiaan ananda Roy</p>
+
+          <div class="gallery-grid">
+            <button type="button" class="gallery-item" data-src="assets/roy1.jpeg" data-caption="Raka Royhan Firdaus (Roy)">
+              <img src="assets/roy1.jpeg" alt="Foto Roy 1" loading="lazy" />
+            </button>
+            <button type="button" class="gallery-item" data-src="assets/roy2.jpeg" data-caption="Potret Ananda Roy">
+              <img src="assets/roy2.jpeg" alt="Foto Roy 2" loading="lazy" />
+            </button>
+            <!-- Placeholder foto tambahan (ganti dengan <img> jika foto sudah siap) -->
+            <div class="gallery-item gallery-item--placeholder" aria-label="Slot foto tambahan 1">
+              <span class="placeholder-icon" aria-hidden="true">&#10022;</span>
+              <span class="placeholder-text">Foto Tambahan 1</span>
+            </div>
+            <div class="gallery-item gallery-item--placeholder" aria-label="Slot foto tambahan 2">
+              <span class="placeholder-icon" aria-hidden="true">&#10022;</span>
+              <span class="placeholder-text">Foto Tambahan 2</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. KONFIRMASI KEHADIRAN & DOA ==================== -->
+      <section class="section reveal" id="rsvp">
+        <div class="card card--cream">
+          <h3 class="section__title">Konfirmasi &amp; Doa</h3>
+          <p class="section__desc">Kirimkan konfirmasi kehadiran serta ucapan doa restu untuk ananda Roy melalui WhatsApp.</p>
+
+          <form id="rsvp-form" class="rsvp-form" novalidate>
+            <div class="form-group">
+              <label for="rsvp-name">Nama Tamu</label>
+              <input id="rsvp-name" name="name" type="text" placeholder="Masukkan nama Anda" required />
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-status">Kehadiran</label>
+              <select id="rsvp-status" name="status">
+                <option value="Hadir">InsyaAllah Hadir</option>
+                <option value="Masih Ragu">Masih Ragu</option>
+                <option value="Tidak Hadir">Maaf, Belum Bisa Hadir</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-count">Jumlah Tamu</label>
+              <select id="rsvp-count" name="count">
+                <option value="1 orang">1 orang</option>
+                <option value="2 orang">2 orang</option>
+                <option value="3 orang">3 orang</option>
+                <option value="4+ orang">4+ orang (Keluarga)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-wish">Ucapan &amp; Doa</label>
+              <textarea id="rsvp-wish" name="wish" rows="3" placeholder="Tulis doa terbaik untuk ananda Roy..."></textarea>
+            </div>
+
+            <p id="rsvp-error" class="form-error" hidden>Mohon isi nama Anda terlebih dahulu.</p>
+
+            <button type="submit" class="btn btn--gold btn--full">
+              Kirim via WhatsApp
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== 8. PENUTUP ==================== -->
+      <footer class="section reveal closing" id="penutup">
+        <div class="card card--sogan">
+          <div class="ornament-divider" aria-hidden="true"><span>&#10022;</span></div>
+          <h3 class="section__title section__title--gold">Matur Nuwun</h3>
+          <p class="jawa-krama jawa-krama--light">
+            “Matur nuwun sanget awit rawuh saha donga pangestu panjenengan sedaya. Mugi Gusti Allah SWT paring berkah dhumateng kita sedaya.”
+          </p>
+          <p class="translation translation--light">
+            Terima kasih banyak atas kehadiran serta doa restu Bapak/Ibu/Saudara/i sekalian. Semoga Allah SWT melimpahkan keberkahan kepada kita semua.
+          </p>
+          <p class="arabic-salam arabic-salam--light">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+
+          <div class="closing__family">
+            <span>Hormat kami,</span>
+            <strong>Bapak Jay Rahmadi &amp; Ibu Nanda</strong>
+            <small>Beserta Keluarga Besar</small>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Tombol Putar / Jeda Musik Mengambang -->
+  <button id="music-toggle" type="button" class="music-fab" aria-label="Putar atau jeda musik gamelan" hidden>
+    <span id="music-icon" aria-hidden="true">&#9835;</span>
+    <span id="music-label" class="music-fab__text">Putar</span>
+  </button>
+
+  <!-- Modal Lightbox Galeri -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+    <button id="lightbox-close" type="button" class="lightbox__close" aria-label="Tutup foto">&times;</button>
+    <img id="lightbox-img" src="" alt="" class="lightbox__img" />
+    <p id="lightbox-caption" class="lightbox__caption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
