@@ -238,9 +238,37 @@ img {
 }
 
 .btn--gold {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, var(--gold-light), var(--gold));
   color: var(--sogan-dark);
   box-shadow: 0 6px 18px rgba(201, 162, 77, 0.35);
+}
+
+.btn--gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  animation: btnSheen 4.2s ease-in-out infinite;
+}
+
+.cover__btn {
+  animation: btnPulseGold 2.8s ease-in-out infinite;
+}
+
+@keyframes btnSheen {
+  0%, 65% { left: -120%; }
+  100% { left: 150%; }
+}
+
+@keyframes btnPulseGold {
+  0%, 100% { box-shadow: 0 6px 18px rgba(201, 162, 77, 0.35); }
+  50% { box-shadow: 0 8px 26px rgba(235, 211, 145, 0.65); }
 }
 
 .btn--gold:hover {
@@ -741,14 +769,108 @@ img {
   text-align: center;
 }
 
-/* ==================== ANIMASI FADE-IN SAAT SCROLL ==================== */
+/* ==================== ANIMASI FADE-IN & EFEK HALUS ==================== */
+.cover__subtitle,
+.cover__title,
+.cover__nickname,
+.cover__guest-box,
+.cover__btn {
+  opacity: 0;
+  animation: fadeUpCover 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cover__subtitle { animation-delay: 0.15s; }
+.cover__title { animation-delay: 0.3s; }
+.cover__nickname { animation-delay: 0.42s; }
+.cover__guest-box { animation-delay: 0.55s; }
+.cover__btn {
+  animation: fadeUpCover 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards,
+             btnPulseGold 2.8s ease-in-out 1.5s infinite;
+}
+
+@keyframes fadeUpCover {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transform: translateY(22px) scale(0.985);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
   opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Efek zoom lembut pada foto profil & siluet joglo saat muncul */
+.reveal .joglo-silhouette,
+.reveal .profile-frame {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.85s ease 0.15s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.reveal.is-visible .joglo-silhouette,
+.reveal.is-visible .profile-frame {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.reveal.is-visible .profile-frame {
+  animation: goldAura 3.5s ease-in-out 0.9s infinite;
+}
+
+@keyframes goldAura {
+  0%, 100% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(201, 162, 77, 0.25); }
+  50% { box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4), 0 0 18px 2px rgba(235, 211, 145, 0.38); }
+}
+
+/* Efek berurutan pada detail acara & kotak countdown */
+.reveal .event-item,
+.reveal .countdown__box {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible .event-item,
+.reveal.is-visible .countdown__box {
+  opacity: 1;
   transform: translateY(0);
+}
+
+.reveal.is-visible .event-item:nth-child(1) { transition-delay: 0.1s; }
+.reveal.is-visible .event-item:nth-child(2) { transition-delay: 0.22s; }
+.reveal.is-visible .event-item:nth-child(3) { transition-delay: 0.34s; }
+
+.reveal.is-visible .countdown__box:nth-child(1) { transition-delay: 0.15s; }
+.reveal.is-visible .countdown__box:nth-child(2) { transition-delay: 0.25s; }
+.reveal.is-visible .countdown__box:nth-child(3) { transition-delay: 0.35s; }
+.reveal.is-visible .countdown__box:nth-child(4) { transition-delay: 0.45s; }
+
+.ornament-divider span {
+  display: inline-block;
+  animation: gentleTwinkle 3.5s ease-in-out infinite;
+}
+
+@keyframes gentleTwinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+  50% { transform: scale(1.18) rotate(22deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
