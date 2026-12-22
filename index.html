@@ -21,6 +21,8 @@
 
   <!-- Kontainer Utama Mobile-First (360-430px, terpusat di desktop) -->
   <div class="app-shell">
+    <!-- Partikel Emas Mengambang (dihasilkan ringan oleh JS) -->
+    <div id="gold-particles" class="gold-particles" aria-hidden="true"></div>
 
     <!-- ==================== 1. SAMPUL (COVER OVERLAY) ==================== -->
     <section id="cover" class="cover" aria-label="Sampul Undangan">
@@ -228,16 +230,16 @@
 
           <div class="gallery-grid">
             <button type="button" class="gallery-item" data-src="assets/roy1.jpeg" data-caption="Raka Royhan Firdaus (Roy)">
-              <img src="assets/roy1.jpeg" alt="Foto Roy 1" loading="lazy" />
+              <img src="assets/roy1.jpeg" alt="Foto Roy 1" />
             </button>
             <button type="button" class="gallery-item" data-src="assets/roy2.jpeg" data-caption="Potret Ananda Roy">
-              <img src="assets/roy2.jpeg" alt="Foto Roy 2" loading="lazy" />
+              <img src="assets/roy2.jpeg" alt="Foto Roy 2" />
             </button>
             <button type="button" class="gallery-item" data-src="assets/keluarga1.jpeg" data-caption="Kebersamaan Keluarga">
-              <img src="assets/keluarga1.jpeg" alt="Foto Keluarga 1" loading="lazy" />
+              <img src="assets/keluarga1.jpeg" alt="Foto Keluarga 1" />
             </button>
             <button type="button" class="gallery-item" data-src="assets/keluarga2.jpeg" data-caption="Momen Keluarga Tercinta">
-              <img src="assets/keluarga2.jpeg" alt="Foto Keluarga 2" loading="lazy" />
+              <img src="assets/keluarga2.jpeg" alt="Foto Keluarga 2" />
             </button>
           </div>
         </div>
@@ -259,7 +261,6 @@
               <label for="rsvp-status">Kehadiran</label>
               <select id="rsvp-status" name="status">
                 <option value="Hadir">InsyaAllah Hadir</option>
-                <option value="Masih Ragu">Masih Ragu</option>
                 <option value="Tidak Hadir">Maaf, Belum Bisa Hadir</option>
               </select>
             </div>

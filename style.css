@@ -104,6 +104,51 @@ img {
   pointer-events: none;
 }
 
+/* Partikel emas mengambang */
+.gold-particles {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 55;
+}
+
+.gold-dot {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF3C4 0%, #C9A24D 65%, transparent 100%);
+  box-shadow: 0 0 8px rgba(235, 211, 145, 0.75);
+  opacity: 0;
+  animation: floatSparkle linear infinite;
+}
+
+@keyframes floatSparkle {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-48vh) translateX(10px) scale(1);
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-102vh) translateX(-8px) scale(0.6);
+    opacity: 0;
+  }
+}
+
 /* Dua panel gerbang gunungan yang membuka ke kiri & kanan */
 .gunungan-gate {
   position: absolute;
@@ -111,8 +156,10 @@ img {
   bottom: 0;
   width: 50%;
   background-color: var(--sogan-dark);
-  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A24D' stroke-opacity='0.14' stroke-width='1'%3E%3Cellipse cx='28' cy='14' rx='8' ry='13'/%3E%3Cellipse cx='28' cy='42' rx='8' ry='13'/%3E%3Cellipse cx='14' cy='28' rx='13' ry='8'/%3E%3Cellipse cx='42' cy='28' rx='13' ry='8'/%3E%3C/g%3E%3C/svg%3E");
-  transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+  background-image:
+    radial-gradient(circle at center, rgba(201, 162, 77, 0.12) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A24D' stroke-opacity='0.14' stroke-width='1'%3E%3Cellipse cx='28' cy='14' rx='8' ry='13'/%3E%3Cellipse cx='28' cy='42' rx='8' ry='13'/%3E%3Cellipse cx='14' cy='28' rx='13' ry='8'/%3E%3Cellipse cx='42' cy='28' rx='13' ry='8'/%3E%3C/g%3E%3C/svg%3E");
+  transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1);
   z-index: 1;
 }
 
@@ -289,17 +336,23 @@ img {
 .main-content {
   position: relative;
   z-index: 1;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
 }
 
 .main-content.is-locked {
   height: 100dvh;
   overflow: hidden;
+  transform: scale(0.96);
+  opacity: 0.7;
 }
 
 .hero-joglo {
-  padding: 28px 20px 14px;
+  position: relative;
+  padding: 32px 20px 16px;
   text-align: center;
-  background: linear-gradient(180deg, rgba(74, 44, 29, 0.12) 0%, transparent 100%);
+  background:
+    radial-gradient(circle at 50% 24%, rgba(201, 162, 77, 0.22) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(74, 44, 29, 0.14) 0%, transparent 100%);
 }
 
 .joglo-silhouette {
@@ -337,23 +390,54 @@ img {
 
 .card {
   border-radius: var(--radius);
-  padding: 24px 18px;
+  padding: 28px 20px;
   text-align: center;
   position: relative;
+  outline: 1px solid rgba(201, 162, 77, 0.26);
+  outline-offset: -8px;
+}
+
+/* Ornamen sudut emas bergaya bingkai keraton */
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--gold);
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.card::before {
+  top: 12px;
+  left: 12px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 6px;
+}
+
+.card::after {
+  bottom: 12px;
+  right: 12px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 6px;
 }
 
 .card--cream {
-  background-color: rgba(245, 236, 217, 0.84);
-  backdrop-filter: blur(2px);
-  border: 1px solid rgba(201, 162, 77, 0.45);
-  box-shadow: 0 6px 20px rgba(74, 44, 29, 0.08);
+  background-color: rgba(245, 236, 217, 0.86);
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(201, 162, 77, 0.55);
+  box-shadow: 0 10px 28px rgba(74, 44, 29, 0.1);
 }
 
 .card--sogan {
-  background: linear-gradient(165deg, var(--sogan) 0%, var(--sogan-dark) 100%);
+  background:
+    radial-gradient(circle at 50% 15%, rgba(201, 162, 77, 0.14) 0%, transparent 65%),
+    linear-gradient(165deg, var(--sogan) 0%, var(--sogan-dark) 100%);
   color: var(--cream);
-  border: 1px solid rgba(201, 162, 77, 0.55);
-  box-shadow: 0 10px 24px rgba(40, 22, 14, 0.25);
+  border: 1px solid rgba(201, 162, 77, 0.65);
+  box-shadow: 0 14px 32px rgba(40, 22, 14, 0.32);
 }
 
 .section__title {
@@ -586,10 +670,27 @@ img {
   aspect-ratio: 3 / 4;
   border-radius: 12px;
   overflow: hidden;
-  border: 1.5px solid rgba(201, 162, 77, 0.55);
+  border: 1.5px solid rgba(201, 162, 77, 0.65);
   background: rgba(255, 255, 255, 0.06);
   padding: 0;
   cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(235, 211, 145, 0.35);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.gallery-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-light);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
 }
 
 .gallery-item img {
@@ -856,6 +957,23 @@ img {
 .reveal.is-visible .countdown__box:nth-child(2) { transition-delay: 0.25s; }
 .reveal.is-visible .countdown__box:nth-child(3) { transition-delay: 0.35s; }
 .reveal.is-visible .countdown__box:nth-child(4) { transition-delay: 0.45s; }
+
+/* Efek berurutan pada foto galeri */
+.reveal .gallery-item {
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible .gallery-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal.is-visible .gallery-item:nth-child(1) { transition-delay: 0.1s; }
+.reveal.is-visible .gallery-item:nth-child(2) { transition-delay: 0.22s; }
+.reveal.is-visible .gallery-item:nth-child(3) { transition-delay: 0.34s; }
+.reveal.is-visible .gallery-item:nth-child(4) { transition-delay: 0.46s; }
 
 .ornament-divider span {
   display: inline-block;

@@ -17,6 +17,23 @@
   const musicToggleBtn = document.getElementById('music-toggle');
   const musicLabel = document.getElementById('music-label');
 
+  // ==================== 0. PARTIKEL EMAS HALUS ====================
+  const particlesContainer = document.getElementById('gold-particles');
+  if (particlesContainer) {
+    const count = 14;
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'gold-dot';
+      const size = (2 + (i % 3) * 1.4).toFixed(1);
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.left = `${(i * 7.3 + 4) % 94}%`;
+      dot.style.animationDuration = `${7 + (i % 5) * 2.2}s`;
+      dot.style.animationDelay = `${-((i * 1.7) % 9)}s`;
+      particlesContainer.appendChild(dot);
+    }
+  }
+
   // ==================== 1. BACA NAMA TAMU (?to=...) ====================
   const params = new URLSearchParams(window.location.search);
   const guestParam = params.get('to');
