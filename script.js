@@ -2,7 +2,7 @@
   'use strict';
 
   // ==================== KONFIGURASI ACARA ====================
-  const EVENT_DATE_ISO = '2027-01-01T13:00:00+07:00'; // Jumat, 1 Januari 2027, 13.00 WIB
+  const EVENT_DATE_ISO = '2027-01-01T07:00:00+07:00'; // Jumat, 1 Januari 2027, 07.00 WIB
   const WHATSAPP_NUMBER = '6282333894177';
 
   // ==================== ELEMEN DOM ====================
